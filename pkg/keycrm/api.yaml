@@ -399,6 +399,8 @@ paths:
                       example: '2023-12-21'
                 marketing:
                   type: object
+                  allOf:
+                    - $ref: '#/components/schemas/AdTracking'
                   properties:
                     utm_source:
                       type: string
@@ -740,6 +742,11 @@ paths:
                       nullable: true
                       description: Дата доставки / відправки
                       example: '2023-12-21'
+                marketing:
+                  type: object
+                  description: Рекламні ідентифікатори Meta. Передане поле перезаписує значення, `null` очищає його, непередане лишається без змін. Якщо в замовленні ще немає маркетингових даних, вони будуть створені
+                  allOf:
+                    - $ref: '#/components/schemas/AdTracking'
                 custom_fields:
                   type: array
                   description: Користувацькі поля в замовленні
@@ -1913,6 +1920,8 @@ paths:
           application/json:
             schema:
               type: object
+              allOf:
+                - $ref: '#/components/schemas/AdTracking'
               required:
                 - contact
               properties:
@@ -2174,6 +2183,8 @@ paths:
           application/json:
             schema:
               type: object
+              allOf:
+                - $ref: '#/components/schemas/AdTracking'
               properties:
                 title:
                   description: Назва картки
@@ -6422,6 +6433,8 @@ components:
           example: '2020-05-16 16:56:44'
     Marketing:
       type: object
+      allOf:
+        - $ref: '#/components/schemas/AdTracking'
       properties:
         utm_source:
           type: string
@@ -6456,6 +6469,52 @@ components:
           type: string
           description: Дата останньої зміни в UTC форматі
           example: '2020-05-16 16:56:44'
+    AdTracking:
+      type: object
+      description: Рекламні ідентифікатори Meta (Facebook) для Conversions API. Усі поля необовʼязкові й зберігаються без змін (без обрізання пробілів, екранування чи хешування). Значення, що не проходить перевірку (довжина, формат IP), не зберігається, а решта запиту обробляється без помилки. При оновленні (PUT) передане поле перезаписує значення, `null` очищає його, а непередане поле лишається без змін.
+      properties:
+        fbclid:
+          type: string
+          nullable: true
+          maxLength: 500
+          example: IwAR3xYz
+          description: 'Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`'
+        fbc:
+          type: string
+          nullable: true
+          maxLength: 600
+          example: fb.1.1700000000000.IwAR3xYz
+          description: Значення cookie `_fbc`. Передане значення завжди зберігається як є
+        fbp:
+          type: string
+          nullable: true
+          maxLength: 255
+          example: fb.1.1700000000000.1234567890
+          description: Значення cookie `_fbp`
+        client_ip_address:
+          type: string
+          nullable: true
+          maxLength: 45
+          example: 2001:db8::1
+          description: IP-адреса покупця (IPv4 або IPv6)
+        client_user_agent:
+          type: string
+          nullable: true
+          maxLength: 1024
+          example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+          description: User-Agent браузера покупця
+        event_source_url:
+          type: string
+          nullable: true
+          maxLength: 2048
+          example: https://shop.ua/checkout?a=1&b=2
+          description: Адреса сторінки, на якій відбулася подія
+        fb_lead_id:
+          type: string
+          nullable: true
+          maxLength: 64
+          example: '1234567890123456'
+          description: ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
     Source:
       required:
         - id
@@ -6543,6 +6602,8 @@ components:
           example: '2020-05-16 16:56:44'
     PipelineCard:
       type: object
+      allOf:
+        - $ref: '#/components/schemas/AdTracking'
       required:
         - contact_id
       properties:
@@ -6656,6 +6717,8 @@ components:
       required:
         - source_id
       type: object
+      allOf:
+        - $ref: '#/components/schemas/AdTracking'
       description: Схема картки воронки з усіма доступними асоціаціями
       properties:
         id:

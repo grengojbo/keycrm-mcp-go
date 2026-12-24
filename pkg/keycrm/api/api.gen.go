@@ -608,6 +608,44 @@ func (e UpdateExistingPipelinesCardPaymentJSONBodyStatus) Valid() bool {
 	}
 }
 
+// AdTracking Рекламні ідентифікатори Meta (Facebook) для Conversions API. Усі поля необовʼязкові й зберігаються без змін (без обрізання пробілів, екранування чи хешування). Значення, що не проходить перевірку (довжина, формат IP), не зберігається, а решта запиту обробляється без помилки. При оновленні (PUT) передане поле перезаписує значення, `null` очищає його, а непередане поле лишається без змін.
+type AdTracking struct {
+	// ClientIpAddress IP-адреса покупця (IPv4 або IPv6)
+	//
+	// Example: 2001:db8::1
+	ClientIpAddress *string `json:"client_ip_address,omitempty"`
+
+	// ClientUserAgent User-Agent браузера покупця
+	//
+	// Example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+	ClientUserAgent *string `json:"client_user_agent,omitempty"`
+
+	// EventSourceUrl Адреса сторінки, на якій відбулася подія
+	//
+	// Example: https://shop.ua/checkout?a=1&b=2
+	EventSourceUrl *string `json:"event_source_url,omitempty"`
+
+	// FbLeadId ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
+	//
+	// Example: 1234567890123456
+	FbLeadId *string `json:"fb_lead_id,omitempty"`
+
+	// Fbc Значення cookie `_fbc`. Передане значення завжди зберігається як є
+	//
+	// Example: fb.1.1700000000000.IwAR3xYz
+	Fbc *string `json:"fbc,omitempty"`
+
+	// Fbclid Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`
+	//
+	// Example: IwAR3xYz
+	Fbclid *string `json:"fbclid,omitempty"`
+
+	// Fbp Значення cookie `_fbp`
+	//
+	// Example: fb.1.1700000000000.1234567890
+	Fbp *string `json:"fbp,omitempty"`
+}
+
 // Buyer defines model for Buyer.
 type Buyer struct {
 	// Birthday Дата народження
@@ -2861,6 +2899,16 @@ type Pipeline struct {
 
 // PipelineCard defines model for PipelineCard.
 type PipelineCard struct {
+	// ClientIpAddress IP-адреса покупця (IPv4 або IPv6)
+	//
+	// Example: 2001:db8::1
+	ClientIpAddress *string `json:"client_ip_address,omitempty"`
+
+	// ClientUserAgent User-Agent браузера покупця
+	//
+	// Example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+	ClientUserAgent *string `json:"client_user_agent,omitempty"`
+
 	// CommunicateAt Дата і час планованого контакту по картці воронки у UTC форматі
 	//
 	// Example: 2020-05-16 17:00:07
@@ -2875,6 +2923,31 @@ type PipelineCard struct {
 	//
 	// Example: 2020-05-16 17:00:07
 	CreatedAt *string `json:"created_at,omitempty"`
+
+	// EventSourceUrl Адреса сторінки, на якій відбулася подія
+	//
+	// Example: https://shop.ua/checkout?a=1&b=2
+	EventSourceUrl *string `json:"event_source_url,omitempty"`
+
+	// FbLeadId ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
+	//
+	// Example: 1234567890123456
+	FbLeadId *string `json:"fb_lead_id,omitempty"`
+
+	// Fbc Значення cookie `_fbc`. Передане значення завжди зберігається як є
+	//
+	// Example: fb.1.1700000000000.IwAR3xYz
+	Fbc *string `json:"fbc,omitempty"`
+
+	// Fbclid Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`
+	//
+	// Example: IwAR3xYz
+	Fbclid *string `json:"fbclid,omitempty"`
+
+	// Fbp Значення cookie `_fbp`
+	//
+	// Example: fb.1.1700000000000.1234567890
+	Fbp *string `json:"fbp,omitempty"`
 
 	// Id Ідентифікатор картки воронки
 	//
@@ -2924,6 +2997,16 @@ type PipelineCard struct {
 
 // PipelineCardWithIncludes Схема картки воронки з усіма доступними асоціаціями
 type PipelineCardWithIncludes struct {
+	// ClientIpAddress IP-адреса покупця (IPv4 або IPv6)
+	//
+	// Example: 2001:db8::1
+	ClientIpAddress *string `json:"client_ip_address,omitempty"`
+
+	// ClientUserAgent User-Agent браузера покупця
+	//
+	// Example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+	ClientUserAgent *string `json:"client_user_agent,omitempty"`
+
 	// CommunicateAt Дата і час планованого контакту по картці воронки у UTC форматі
 	//
 	// Example: 2020-05-16 17:00:07
@@ -3069,6 +3152,31 @@ type PipelineCardWithIncludes struct {
 		// Example: Лорд
 		Value *string `json:"value,omitempty"`
 	} `json:"custom_fields,omitempty"`
+
+	// EventSourceUrl Адреса сторінки, на якій відбулася подія
+	//
+	// Example: https://shop.ua/checkout?a=1&b=2
+	EventSourceUrl *string `json:"event_source_url,omitempty"`
+
+	// FbLeadId ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
+	//
+	// Example: 1234567890123456
+	FbLeadId *string `json:"fb_lead_id,omitempty"`
+
+	// Fbc Значення cookie `_fbc`. Передане значення завжди зберігається як є
+	//
+	// Example: fb.1.1700000000000.IwAR3xYz
+	Fbc *string `json:"fbc,omitempty"`
+
+	// Fbclid Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`
+	//
+	// Example: IwAR3xYz
+	Fbclid *string `json:"fbclid,omitempty"`
+
+	// Fbp Значення cookie `_fbp`
+	//
+	// Example: fb.1.1700000000000.1234567890
+	Fbp *string `json:"fbp,omitempty"`
 
 	// Id Ідентифікатор картки воронки
 	//
@@ -5193,6 +5301,41 @@ type CreateNewOrderJSONBody struct {
 	// Example: 1
 	ManagerId *int `json:"manager_id,omitempty"`
 	Marketing *struct {
+		// ClientIpAddress IP-адреса покупця (IPv4 або IPv6)
+		//
+		// Example: 2001:db8::1
+		ClientIpAddress *string `json:"client_ip_address,omitempty"`
+
+		// ClientUserAgent User-Agent браузера покупця
+		//
+		// Example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+		ClientUserAgent *string `json:"client_user_agent,omitempty"`
+
+		// EventSourceUrl Адреса сторінки, на якій відбулася подія
+		//
+		// Example: https://shop.ua/checkout?a=1&b=2
+		EventSourceUrl *string `json:"event_source_url,omitempty"`
+
+		// FbLeadId ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
+		//
+		// Example: 1234567890123456
+		FbLeadId *string `json:"fb_lead_id,omitempty"`
+
+		// Fbc Значення cookie `_fbc`. Передане значення завжди зберігається як є
+		//
+		// Example: fb.1.1700000000000.IwAR3xYz
+		Fbc *string `json:"fbc,omitempty"`
+
+		// Fbclid Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`
+		//
+		// Example: IwAR3xYz
+		Fbclid *string `json:"fbclid,omitempty"`
+
+		// Fbp Значення cookie `_fbp`
+		//
+		// Example: fb.1.1700000000000.1234567890
+		Fbp *string `json:"fbp,omitempty"`
+
 		// UtmCampaign Назва кампанії
 		//
 		// Example: sale
@@ -5827,6 +5970,9 @@ type UpdateExistingOrderJSONBody struct {
 	// Example: Handle till weekend
 	ManagerComment *string `json:"manager_comment,omitempty"`
 
+	// Marketing Рекламні ідентифікатори Meta. Передане поле перезаписує значення, `null` очищає його, непередане лишається без змін. Якщо в замовленні ще немає маркетингових даних, вони будуть створені
+	Marketing *AdTracking `json:"marketing,omitempty"`
+
 	// Products Масив товарів
 	Products *[]struct {
 		// Comment Коментар до товару. Оновлюється завжди, замінюючи попередній
@@ -6149,6 +6295,16 @@ type GetPaginatedListOfPipelinesCardsParams struct {
 
 // CreateNewPipelineCardJSONBody defines parameters for CreateNewPipelineCard.
 type CreateNewPipelineCardJSONBody struct {
+	// ClientIpAddress IP-адреса покупця (IPv4 або IPv6)
+	//
+	// Example: 2001:db8::1
+	ClientIpAddress *string `json:"client_ip_address,omitempty"`
+
+	// ClientUserAgent User-Agent браузера покупця
+	//
+	// Example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+	ClientUserAgent *string `json:"client_user_agent,omitempty"`
+
 	// CommunicateAt Дата і час наступного контакту
 	//
 	// Example: 2021-02-21 14:44:00
@@ -6183,6 +6339,31 @@ type CreateNewPipelineCardJSONBody struct {
 		// Example: Лорд
 		Value *string `json:"value,omitempty"`
 	} `json:"custom_fields,omitempty"`
+
+	// EventSourceUrl Адреса сторінки, на якій відбулася подія
+	//
+	// Example: https://shop.ua/checkout?a=1&b=2
+	EventSourceUrl *string `json:"event_source_url,omitempty"`
+
+	// FbLeadId ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
+	//
+	// Example: 1234567890123456
+	FbLeadId *string `json:"fb_lead_id,omitempty"`
+
+	// Fbc Значення cookie `_fbc`. Передане значення завжди зберігається як є
+	//
+	// Example: fb.1.1700000000000.IwAR3xYz
+	Fbc *string `json:"fbc,omitempty"`
+
+	// Fbclid Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`
+	//
+	// Example: IwAR3xYz
+	Fbclid *string `json:"fbclid,omitempty"`
+
+	// Fbp Значення cookie `_fbp`
+	//
+	// Example: fb.1.1700000000000.1234567890
+	Fbp *string `json:"fbp,omitempty"`
 
 	// ManagerComment Коментар менеджера
 	//
@@ -6318,6 +6499,16 @@ type UpdatePipelinesCardJSONBody struct {
 	// Example: 1
 	ClientId *int `json:"client_id,omitempty"`
 
+	// ClientIpAddress IP-адреса покупця (IPv4 або IPv6)
+	//
+	// Example: 2001:db8::1
+	ClientIpAddress *string `json:"client_ip_address,omitempty"`
+
+	// ClientUserAgent User-Agent браузера покупця
+	//
+	// Example: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)
+	ClientUserAgent *string `json:"client_user_agent,omitempty"`
+
 	// CommunicateAt Дата і час наступного контакту
 	//
 	// Example: 2021-02-21 14:44:00
@@ -6335,6 +6526,31 @@ type UpdatePipelinesCardJSONBody struct {
 		// Example: Лорд
 		Value *string `json:"value,omitempty"`
 	} `json:"custom_fields,omitempty"`
+
+	// EventSourceUrl Адреса сторінки, на якій відбулася подія
+	//
+	// Example: https://shop.ua/checkout?a=1&b=2
+	EventSourceUrl *string `json:"event_source_url,omitempty"`
+
+	// FbLeadId ID ліда з Meta Lead Ads. Можна передати рядком або числом, повертається рядком
+	//
+	// Example: 1234567890123456
+	FbLeadId *string `json:"fb_lead_id,omitempty"`
+
+	// Fbc Значення cookie `_fbc`. Передане значення завжди зберігається як є
+	//
+	// Example: fb.1.1700000000000.IwAR3xYz
+	Fbc *string `json:"fbc,omitempty"`
+
+	// Fbclid Click ID з параметра `fbclid` посилання. Якщо передано `fbclid` без `fbc`, а `fbc` ще немає або `fbclid` змінився, `fbc` формується автоматично: `fb.1.{час отримання запиту в мс}.{fbclid}`
+	//
+	// Example: IwAR3xYz
+	Fbclid *string `json:"fbclid,omitempty"`
+
+	// Fbp Значення cookie `_fbp`
+	//
+	// Example: fb.1.1700000000000.1234567890
+	Fbp *string `json:"fbp,omitempty"`
 
 	// ManagerId ID менеджера зв'язаного с карткою
 	//

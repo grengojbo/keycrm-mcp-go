@@ -17,3 +17,8 @@ updates:
       default-days: 7
     commit-message:
       prefix: "build"
+    # init і analyze з codeql-action мають бути однієї версії — оновлюємо їх разом.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
